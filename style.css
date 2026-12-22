@@ -161,6 +161,8 @@ footer { padding: 25px; text-align: center; font-size: 12px; color: var(--slate)
     .desktop-nav, .side-bar.right-bar { display: none; }
     main { padding: 0 25px; }
     body::before { display: none; }
+    .section-heading { white-space: normal; align-items: baseline; }
+    .section-heading:after { display: none; }
 
     /* Show mobile header */
     .mobile-header {
@@ -171,6 +173,7 @@ footer { padding: 25px; text-align: center; font-size: 12px; color: var(--slate)
         top: 0;
         left: 0;
         width: 100%;
+        box-sizing: border-box;
         height: 70px;
         padding: 0 25px;
         background-color: var(--dark-purple);

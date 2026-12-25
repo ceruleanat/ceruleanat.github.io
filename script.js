@@ -61,11 +61,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------
     // Cursor Spotlight Effect
     // ----------------------------------------
+    const idleDelay = 150; // ms without movement before the glow fades
+    let idleTimer;
     const updateCursor = (e) => {
         const x = e.clientX;
         const y = e.clientY;
         document.documentElement.style.setProperty('--mouse-x', x + 'px');
         document.documentElement.style.setProperty('--mouse-y', y + 'px');
+        document.body.classList.add('mouse-moving');
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+            document.body.classList.remove('mouse-moving');
+        }, idleDelay);
     };
     window.addEventListener('mousemove', updateCursor);
 

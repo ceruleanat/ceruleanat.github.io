@@ -44,11 +44,17 @@ body::before {
     z-index: 1000;
     pointer-events: none;
     background: radial-gradient(
-        circle 400px at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
+        circle 250px at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
         rgba(180, 220, 135, 0.08),
         transparent
     );
-    transition: background 0.1s ease-out;
+    opacity: 0;
+    transition: opacity 0.3s ease-out; /* Fade in when the mouse moves, out when it stops */
+}
+
+/* Added by script.js while the mouse is moving */
+body.mouse-moving::before {
+    opacity: 1;
 }
 
 main { padding: 0 150px; margin: 0 auto; max-width: 800px; }
